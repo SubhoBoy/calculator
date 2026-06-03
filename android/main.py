@@ -5,7 +5,8 @@ from kivy.uix.gridlayout import GridLayout
 from kivy.uix.textinput import TextInput
 from kivy.uix.button import Button
 from kivy.config import Config
-
+from android.permissions import request_permissions, Permission
+request_permissions([Permission.INTERNET,Permission.ACCESS_NETWORK_STATE])
 Config.set('graphics', 'width', '400')
 Config.set('graphics', 'height', '600')
 
@@ -17,7 +18,7 @@ class CalcLayout(BoxLayout):
         self.spacing = 10
 
         self.display = TextInput(
-            font_size=32, 
+            font_size=72, 
             readonly=True, 
             halign='right', 
             multiline=False,
